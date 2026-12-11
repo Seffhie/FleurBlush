@@ -93,7 +93,7 @@ const ctx = canvas.getContext("2d");
 const logo = new Image();
 
 logo.onload = () => render();
-logo.src = "assets/logo.png";
+logo.src = "logo.png";
 
 // NOTIFICATIONS
 
