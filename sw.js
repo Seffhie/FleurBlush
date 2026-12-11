@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "fleur-blush-v1";
+const CACHE_NAME = "fleur-blush-v2";
 
 const ASSETS = [
     "./",
@@ -7,9 +7,9 @@ const ASSETS = [
     "./style.css",
     "./app.js",
     "./manifest.json",
-    "./assets/logo.png",
-    "./assets/icon-192.png",
-    "./assets/icon-512.png"
+    "./logo.png",
+    "./icon-192.png",
+    "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {
