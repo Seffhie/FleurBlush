@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#FFF5FA">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <title>Fleur Blush Studio</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <link rel="icon" href="assets/icon-192.png">
+</head>
+
+<body>
+
+    <header>
+        <img src="assets/logo.png" class="brand-logo" alt="Fleur Blush">
+        <span id="connection">Loading...</span>
+    </header>
+
+    <main>
+
+        <!-- DASHBOARD -->
+
+        <section id="home" class="page active">
+
+            <div class="welcome">
+                <span>YOUR BUSINESS COMPANION</span>
+                <h1>Hello, beautiful!</h1>
+                <p>Let's manage your orders today.</p>
+            </div>
+
+            <div class="sales-card">
+                <span>Total Payments Received</span>
+                <h1 id="salesTotal">₱0.00</h1>
+                <p id="invoiceCount">0 saved documents</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat">
+                    <span>Outstanding Balance</span>
+                    <h2 id="unpaidTotal">₱0.00</h2>
+                </div>
+
+                <div class="stat">
+                    <span>Paid Orders</span>
+                    <h2 id="paidCount">0</h2>
+                </div>
+            </div>
+
+            <button onclick="newInvoice()" class="primary">
+                + Create New Invoice
+            </button>
+
+            <h2 class="section-title">Recent Transactions</h2>
+
+            <div id="recent"></div>
+
+        </section>
+
+        <!-- INVOICE EDITOR -->
+
+        <section id="editor" class="page">
+
+            <h1>Create Document</h1>
+            <p class="muted">Fill in your customer's order details.</p>
+
+            <div class="panel">
+
+                <h2>Document Information</h2>
+
+                <label>Document Type</label>
+                <select id="type">
+                    <option value="INV">Invoice</option>
+                    <option value="RCT">Payment Receipt</option>
+                </select>
+
+                <label>Document Number</label>
+                <input id="invoiceNumber" readonly>
+
+                <label>Customer Name</label>
+                <input id="customer" placeholder="Enter customer name">
+
+                <label>Order ID</label>
+                <input id="orderId" placeholder="Optional">
+
+                <div class="field-grid">
+                    <div>
+                        <label>Invoice Date</label>
+                        <input type="date" id="date">
+                    </div>
+
+                    <div>
+                        <label>Due Date</label>
+                        <input type="date" id="dueDate">
+                    </div>
+                </div>
+
+                <label>Payment Terms</label>
+                <select id="terms">
+                    <option>Due on Receipt</option>
+                    <option>Cash on Delivery</option>
+                    <option>Payment First</option>
+                    <option>Fully Paid</option>
+                </select>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Order Items</h2>
+
+                <div id="items"></div>
+
+                <button class="secondary" onclick="addItem()">
+                    + Add Product
+                </button>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Payment Summary</h2>
+
+                <label>Discount (PHP)</label>
+                <input id="discount" type="number" min="0" step="0.01" value="0">
+
+                <label>Shipping Fee (PHP)</label>
+                <input id="shipping" type="number" min="0" step="0.01" value="0">
+
+                <label>Amount Paid (PHP)</label>
+                <input id="paid" type="number" min="0" step="0.01" value="0">
+
+                <button class="secondary" onclick="markPaid()">
+                    Mark as Fully Paid
+                </button>
+
+                <div class="summary">
+
+                    <div>
+                        <span>Subtotal</span>
+                        <strong id="subtotal">₱0.00</strong>
+                    </div>
+
+                    <div>
+                        <span>Discount</span>
+                        <strong id="discountTotal">₱0.00</strong>
+                    </div>
+
+                    <div>
+                        <span>Shipping</span>
+                        <strong id="shippingTotal">₱0.00</strong>
+                    </div>
+
+                    <div>
+                        <span>Total</span>
+                        <strong id="total">₱0.00</strong>
+                    </div>
+
+                    <div>
+                        <span>Amount Paid</span>
+                        <strong id="paidTotal">₱0.00</strong>
+                    </div>
+
+                    <div class="balance-row">
+                        <span>Balance Due</span>
+                        <strong id="balance">₱0.00</strong>
+                    </div>
+
+                    <span id="paymentStatus" class="status">
+                        Unpaid
+                    </span>
+
+                </div>
+
+                <label>Additional Notes</label>
+                <textarea id="notes" placeholder="Optional message"></textarea>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Document Preview</h2>
+
+                <canvas id="invoiceCanvas"></canvas>
+
+                <button class="primary" onclick="saveInvoice()">
+                    Save Document
+                </button>
+
+                <button class="secondary" onclick="downloadPNG()">
+                    Download PNG
+                </button>
+
+                <button class="secondary" onclick="sharePNG()">
+                    Share to Client
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- HISTORY -->
+
+        <section id="history" class="page">
+
+            <h1>Transaction History</h1>
+
+            <input id="search" placeholder="Search customer or document number">
+
+            <div id="historyList"></div>
+
+        </section>
+
+        <!-- SETTINGS -->
+
+        <section id="settings" class="page">
+
+            <h1>Settings</h1>
+
+            <div class="panel">
+
+                <img src="assets/logo.png" class="settings-logo" alt="Fleur Blush">
+
+                <h2>Business Information</h2>
+
+                <label>Business Address</label>
+                <textarea id="address"></textarea>
+
+                <label>Contact Information</label>
+                <input id="contact">
+
+                <label>Payment Method</label>
+                <select id="paymentMethod">
+                    <option>GCash</option>
+                    <option>Maya</option>
+                    <option>Bank Transfer</option>
+                    <option>Cash</option>
+                </select>
+
+                <label>Account Name</label>
+                <input id="accountName">
+
+                <label>Account Number</label>
+                <input id="accountNumber" inputmode="numeric">
+
+                <button class="primary" onclick="saveSettings()">
+                    Save Settings
+                </button>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Data Management</h2>
+
+                <p class="muted">
+                    Your records are stored on this device.
+                    Create backups regularly.
+                </p>
+
+                <button class="secondary" onclick="exportBackup()">
+                    Export Backup
+                </button>
+
+                <label>Restore Backup</label>
+                <input type="file" id="backupFile" accept=".json">
+
+            </div>
+
+            <p class="version">
+                Fleur Blush Studio · Version 1.0
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <nav class="bottom-nav">
+
+        <button data-page="home" class="selected" onclick="showPage('home')">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 10L12 3L21 10V21H15V14H9V21H3Z" />
+            </svg>
+            <span>Home</span>
+        </button>
+
+        <button data-page="editor" onclick="showPage('editor')">
+            <svg viewBox="0 0 24 24">
+                <rect x="4" y="3" width="16" height="18" rx="2" />
+                <path d="M8 8H16M8 12H16M8 16H13" />
+            </svg>
+            <span>Invoice</span>
+        </button>
+
+        <button data-page="history" onclick="showPage('history')">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7V12L16 14" />
+            </svg>
+            <span>History</span>
+        </button>
+
+        <button data-page="settings" onclick="showPage('settings')">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2V5M12 19V22M2 12H5M19 12H22M5 5L7 7M17 17L19 19M5 19L7 17M17 7L19 5" />
+            </svg>
+            <span>Settings</span>
+        </button>
+
+    </nav>
+
+    <div id="toast"></div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
